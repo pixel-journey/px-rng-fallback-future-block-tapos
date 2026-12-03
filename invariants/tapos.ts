@@ -142,3 +142,17 @@ export function uint32FromDigest(digest: string): number {
   if (!/^[0-9a-f]{64}$/.test(d)) throw new Error("bad digest");
   return Number(BigInt("0x" + d.slice(0, 8)));
 }
+
+/** Blocks still before resolveAfter. Zero once the delay has elapsed. */
+export function blocksUntilReady(job: Job, currentBlock: number): number {
+  if (!Number.isInteger(currentBlock) || currentBlock < 0) throw new Error("bad block");
+  const left = job.resolveAfter - currentBlock;
+  return left > 0 ? left : 0;
+}
+
+/** Blocks still inside the resolve window. Zero at and after expireAt. */
+export function blocksUntilExpire(job: Job, currentBlock: number): number {
+  if (!Number.isInteger(currentBlock) || currentBlock < 0) throw new Error("bad block");
+  const left = job.expireAt - currentBlock;
+  return left > 0 ? left : 0;
+}
