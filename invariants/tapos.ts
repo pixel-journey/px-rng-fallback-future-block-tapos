@@ -156,3 +156,8 @@ export function blocksUntilExpire(job: Job, currentBlock: number): number {
   const left = job.expireAt - currentBlock;
   return left > 0 ? left : 0;
 }
+
+/** True while still waiting for the delay (phase open). */
+export function isOpen(job: Job): boolean {
+  return job.phase === "open";
+}
