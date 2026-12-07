@@ -161,3 +161,8 @@ export function blocksUntilExpire(job: Job, currentBlock: number): number {
 export function isOpen(job: Job): boolean {
   return job.phase === "open";
 }
+
+/** True when the resolve window was missed (phase expired). */
+export function isExpired(job: Job): boolean {
+  return job.phase === "expired";
+}
