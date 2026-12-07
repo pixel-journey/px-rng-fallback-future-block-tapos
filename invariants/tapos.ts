@@ -176,3 +176,8 @@ export function isResolved(job: Job): boolean {
 export function isExpired(job: Job): boolean {
   return job.phase === "expired";
 }
+
+/** True while not yet terminal (open or ready). */
+export function isPending(job: Job): boolean {
+  return job.phase === "open" || job.phase === "ready";
+}
