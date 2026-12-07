@@ -162,6 +162,16 @@ export function isOpen(job: Job): boolean {
   return job.phase === "open";
 }
 
+/** True when markReady succeeded inside the window (phase ready). */
+export function isReady(job: Job): boolean {
+  return job.phase === "ready";
+}
+
+/** True after a successful resolve (phase resolved). */
+export function isResolved(job: Job): boolean {
+  return job.phase === "resolved";
+}
+
 /** True when the resolve window was missed (phase expired). */
 export function isExpired(job: Job): boolean {
   return job.phase === "expired";
