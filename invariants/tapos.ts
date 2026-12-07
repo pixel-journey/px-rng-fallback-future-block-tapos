@@ -181,3 +181,8 @@ export function isExpired(job: Job): boolean {
 export function isPending(job: Job): boolean {
   return job.phase === "open" || job.phase === "ready";
 }
+
+/** True when the job is resolved or expired (no further entropy work). */
+export function isTerminal(job: Job): boolean {
+  return job.phase === "resolved" || job.phase === "expired";
+}
