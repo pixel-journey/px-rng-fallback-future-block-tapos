@@ -2,6 +2,8 @@
 
 Educational delayed resolve using future block id × memo seed. Prefer orng.wax when available.
 
+The expire block is still ready. A job opened at block `100` with a delay of `10` accepts block `142` and expires on `143`, even though the counter is already `0` at `142`. [EXPIRE-BLOCK.md](EXPIRE-BLOCK.md).
+
 | Doc | Role |
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Timing phases |
