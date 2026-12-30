@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 import {
   buildCancelDelayAction,
   cancelDelayIsNotTaposJobCancel,
-} from "./cancelDelay";
+} from "./cancelDelay.ts";
 
 describe("cancelDelay", () => {
   it("builds eosio::canceldelay and refuses bad trx_id", () => {
@@ -12,22 +13,22 @@ describe("cancelDelay", () => {
       cancelingPermission: "active",
       trxId,
     });
-    expect(ok.ok).toBe(true);
+    assert.equal(ok.ok, true);
     if (ok.ok) {
-      expect(ok.actions[0].account).toBe("eosio");
-      expect(ok.actions[0].name).toBe("canceldelay");
-      expect(ok.executed).toBe(false);
-      expect(ok.notes.some((n) => n.includes("deferred"))).toBe(true);
+      assert.equal(ok.actions[0].account, "eosio");
+      assert.equal(ok.actions[0].name, "canceldelay");
+      assert.equal(ok.executed, false);
+      assert.equal(ok.notes.some((n) => n.includes("deferred")), true);
     }
 
-    expect(
+    assert.equal(
       buildCancelDelayAction({
         actor: "alice",
         cancelingPermission: "active",
         trxId: "not-hex",
       }).ok
-    ).toBe(false);
+    , false);
 
-    expect(cancelDelayIsNotTaposJobCancel()).toBe(true);
+    assert.equal(cancelDelayIsNotTaposJobCancel(), true);
   });
 });
